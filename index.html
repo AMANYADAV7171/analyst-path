@@ -5,6 +5,7 @@
 <meta name="author" content="Aman Yadav">
 <meta name="copyright" content="© 2026 Aman Yadav. All rights reserved.">
 <meta name="robots" content="noai, noimageai">
+<meta name="theme-color" content="#05070f">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Analyst Path: Excel, SQL, Power BI and Python</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Orbitron:wght@600;800&display=swap">
@@ -230,6 +231,22 @@ h1{filter:none}
 .visit{max-width:1000px;margin:34px auto 0;padding:0 20px}
 .vbox{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;padding:20px 24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--card) 97%,transparent),color-mix(in srgb,var(--card) 88%,transparent));box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent),0 22px 44px -28px var(--acc)}
 .vnum{font-family:Orbitron,"Space Grotesk",sans-serif;font-size:40px;font-weight:800;line-height:1;color:var(--acc)}.vlab{color:var(--mute);font-size:13px;margin-top:4px}.vcon{text-align:right;color:var(--ink)}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.sum{max-width:760px;margin:6px 0 14px!important;padding:12px 16px;border-left:3px solid var(--acc);border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink)!important;font-size:15px;line-height:1.65}
+.sum b{display:block;color:var(--acc);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.mail{overflow-wrap:anywhere}
+.ngrid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.fgrid{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+#bc{display:block;margin-top:8px;color:var(--mute)}
+#sl{touch-action:pan-y}
+.lb{touch-action:pan-x pan-y pinch-zoom}
+#tabs{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}
+#tabs button{scroll-snap-align:center}
+@media (pointer:coarse){nav button,.pl,.dl,.cp{min-height:44px}.pl{padding:10px 16px}}
+@media (max-width:1024px){.hero{height:380px}}
+@media (max-width:640px){main{padding:16px 14px 48px}header{padding:22px 14px 6px}.hero{height:320px;border-radius:16px}.card{padding:14px}.sli{min-height:300px;font-size:16px}.bigt{font-size:clamp(22px,7vw,30px)}.vbox{flex-direction:column;align-items:flex-start}.vcon{text-align:left}.vnum{font-size:32px}.ft{font-size:13px}.ft th,.ft td{padding:6px 8px}h2{font-size:22px}.visit{padding:0 14px}.pctl .pl{flex:1 1 auto}#pjump .pl{padding:8px 12px}.sum{font-size:14px}}
+@media (max-height:520px) and (orientation:landscape){.hero{height:78vh}}
 </style>
 </head>
 <body>
@@ -238,6 +255,7 @@ h1{filter:none}
 <h1>Master Data &amp; Business Analytics</h1>
 <p class=by>Created by Aman Yadav</p>
 <p class=mail>Connect: <a href="mailto:yadavaman763734@gmail.com">yadavaman763734@gmail.com</a></p>
+<p class=sum><b>Professional summary</b>Data Analyst and MBA (Business Analytics) graduate from the University of Lucknow. I turn raw operational data into KPI dashboards and clear insights using Power BI, SQL Server, Python and Advanced Excel. During my analytics internship at Future Interns I cleaned datasets, built interactive dashboards, ran sentiment analysis and segmented customers with K-Means. I built this free study hub to help students learn data analytics step by step. Open to Data Analyst and BI roles.</p>
 <p>One place to study data and business analytics: Foundations, Excel, Power BI, SQL, Python, Statistics, GenAI and a Jobs and career guide, with a 12-week plan, formulas explained, practice files and job preparation.</p>
 <div class=hero><canvas id=cv aria-label="Interactive 3D map of the tools: drag to rotate, click a tool to open it"></canvas></div>
 <p class=hint style="text-align:center;margin:8px 0 0">Drag to rotate. Click a glowing tool to open its section.</p>
@@ -397,7 +415,7 @@ var cur="plan";
 var tabs=document.getElementById("tabs"), app=document.getElementById("app");
 VIEWS.forEach(function(v){var b=document.createElement("button");b.textContent=v[1];b.setAttribute("role","tab");b.onclick=function(){go(v[0])};b.dataset.v=v[0];tabs.appendChild(b)});
 
-function go(v){cur=v;Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.dataset.v===v)});var h="";
+function go(v){cur=v;Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.dataset.v===v)});var _a=tabs.querySelector("[aria-selected=true]");if(_a)tabs.scrollTo({left:_a.offsetLeft-tabs.clientWidth/2+_a.offsetWidth/2,behavior:"smooth"});var h="";
 if(v==="plan")h=plan();else if(v==="practice")h=practice();else if(v==="jobs")h=chapter("career")+jobs();else if(v==="lab")h=lab()+flib();else if(v==="visuals")h=visuals();else if(v==="notes")h=notes();else if(v==="present")h=present();else h=chapter(v)+(TOOLS[v]?tool(TOOLS[v]):"");
 app.innerHTML=h;var _y=Math.max(0,app.getBoundingClientRect().top+scrollY-70);if(scrollY>_y)window.scrollTo(0,_y);anim();if(v==="plan")bar();if(v==="lab"){labInit();flibInit()}if(v==="visuals")visInit();if(v==="present")slideInit();if(CH[v]||v==="jobs")chInit(v==="jobs"?"career":v);
 var cp=document.getElementById("cp");if(cp)cp.onclick=copyCsv;
@@ -733,7 +751,7 @@ ray.setFromCamera(mv,C);var h=ray.intersectObjects(M)[0];hov=h?h.object:null;cv.
 M.forEach(function(m){var g=m.userData.g,s=hov===m?1.35:1+Math.sin(T0*2+g.userData.i)*.05;g.scale.setScalar(g.scale.x+(s-g.scale.x)*.15);g.userData.w.rotation.y+=.02;g.userData.w.rotation.x+=.01});
 P.forEach(function(p){var t=still?.5:(T0*.35+p.o)%1;p.s.position.copy(p.g.position).multiplyScalar(t)});
 R.render(S,C)})()}catch(e){}}
-function bg3d(){try{var cv=document.createElement("canvas");cv.id="bg3d";document.body.insertBefore(cv,document.body.firstChild);var R=new THREE.WebGLRenderer({canvas:cv,alpha:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,1,.1,200),still=matchMedia("(prefers-reduced-motion:reduce)").matches,t=0,mx=0;
+function bg3d(){try{if(innerWidth<700)return;var cv=document.createElement("canvas");cv.id="bg3d";document.body.insertBefore(cv,document.body.firstChild);var R=new THREE.WebGLRenderer({canvas:cv,alpha:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,1,.1,200),still=matchMedia("(prefers-reduced-motion:reduce)").matches,t=0,mx=0;
 R.setPixelRatio(1);C.position.set(0,2,12);
 var gr=new THREE.GridHelper(120,60,0x38bdf8,0x1e3a8a);gr.position.y=-7;gr.material.transparent=true;gr.material.opacity=.32;S.add(gr);
 var a=[];for(var i=0;i<700;i++)a.push((Math.random()-.5)*90,(Math.random()-.2)*40,(Math.random()-.8)*70);
