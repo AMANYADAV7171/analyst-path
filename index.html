@@ -247,6 +247,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:1024px){.hero{height:380px}}
 @media (max-width:640px){main{padding:16px 14px 48px}header{padding:22px 14px 6px}.hero{height:320px;border-radius:16px}.card{padding:14px}.sli{min-height:300px;font-size:16px}.bigt{font-size:clamp(22px,7vw,30px)}.vbox{flex-direction:column;align-items:flex-start}.vcon{text-align:left}.vnum{font-size:32px}.ft{font-size:13px}.ft th,.ft td{padding:6px 8px}h2{font-size:22px}.visit{padding:0 14px}.pctl .pl{flex:1 1 auto}#pjump .pl{padding:8px 12px}.sum{font-size:14px}}
 @media (max-height:520px) and (orientation:landscape){.hero{height:78vh}}
+.vbox{justify-content:center}.vcon{text-align:center!important}@media (max-width:640px){.vbox{align-items:center}}
 </style>
 </head>
 <body>
@@ -255,14 +256,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <h1>Master Data &amp; Business Analytics</h1>
 <p class=by>Created by Aman Yadav</p>
 <p class=mail>Connect: <a href="mailto:yadavaman763734@gmail.com">yadavaman763734@gmail.com</a></p>
-<p class=sum><b>Professional summary</b>Data Analyst and MBA (Business Analytics) graduate from the University of Lucknow. I turn raw operational data into KPI dashboards and clear insights using Power BI, SQL Server, Python and Advanced Excel. During my analytics internship at Future Interns I cleaned datasets, built interactive dashboards, ran sentiment analysis and segmented customers with K-Means. I built this free study hub to help students learn data analytics step by step. Open to Data Analyst and BI roles.</p>
+<p class=sum><b>Professional summary</b>Data Analyst skilled in turning raw operational data into KPI dashboards and clear, decision-ready insights. Hands-on with Power BI (DAX and data modelling), SQL Server, Python (Pandas, NumPy) and Advanced Excel, across data cleaning, exploratory and statistical analysis, trend and root-cause analysis, sentiment analysis and customer segmentation. I created this free study hub to help students learn data and business analytics step by step. Open to Data Analyst and Business Intelligence roles.</p>
 <p>One place to study data and business analytics: Foundations, Excel, Power BI, SQL, Python, Statistics, GenAI and a Jobs and career guide, with a 12-week plan, formulas explained, practice files and job preparation.</p>
 <div class=hero><canvas id=cv aria-label="Interactive 3D map of the tools: drag to rotate, click a tool to open it"></canvas></div>
 <p class=hint style="text-align:center;margin:8px 0 0">Drag to rotate. Click a glowing tool to open its section.</p>
 </header>
 <nav><div id="tabs" role="tablist"></div></nav>
 <main id="app"></main>
-<section class=visit><div class=vbox><div><div class=vnum id=vcnt>...</div><div class=vlab id=vlab>people have visited this site</div></div><div class=vcon><b>Connect with me</b><br><span class=mail><a href="mailto:yadavaman763734@gmail.com">yadavaman763734@gmail.com</a></span></div></div></section>
+<section class=visit><div class=vbox><div class=vcon><b>Connect with me</b><br><span class=mail><a href="mailto:yadavaman763734@gmail.com">yadavaman763734@gmail.com</a></span></div></div></section>
 <footer class=cpf>© 2026 Aman Yadav. All rights reserved. The notes, guides, text, diagrams and design on this website are protected by copyright. Copying, reproducing, sharing or reselling any part without written permission is not allowed.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -760,10 +761,6 @@ function rs(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerH
 addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5});
 var fr=0;(function f(){requestAnimationFrame(f);if(document.hidden||(fr=!fr))return;t+=.032;gr.position.z=(still?0:t*1.2)%2;pt.rotation.y=t*.01;C.position.x+=(mx*3-C.position.x)*.03;C.position.y=2-scrollY*.0015;C.lookAt(0,0,0);R.render(S,C)})()}catch(e){}}
 function jobs(){return ""}
-(function(){var el=document.getElementById("vcnt"),lb=document.getElementById("vlab");if(!el)return;var NS="amanyadav7171-analyst-path",K="visitors",seen=false;try{seen=localStorage.getItem("ap-seen")==="1"}catch(e){}
-function show(n){var t=0,S=Math.max(1,Math.min(40,n));(function f(){t++;el.textContent=Math.round(n*Math.min(t/S,1)).toLocaleString("en-IN");if(t<S)requestAnimationFrame(f)})()}
-function call(op){return fetch("https://abacus.jasoncameron.dev/"+op+"/"+NS+"/"+K).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var n=+d.value;if(!isFinite(n))throw 0;return n})}
-call(seen?"get":"hit").catch(function(){return call("hit")}).then(function(n){try{localStorage.setItem("ap-seen","1")}catch(e){}show(n);lb.textContent="people have visited this site"}).catch(function(){el.textContent="\u2013";lb.textContent="The live visitor count appears on the published website."})})();
 go("plan");hero3d();bg3d();
 
 </script>
